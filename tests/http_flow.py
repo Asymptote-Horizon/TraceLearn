@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory() as d:
     env=dict(os.environ,FOLIO_DB=d+"/test.sqlite3",TRACELEARN_FACULTY_PASSWORD="test-pass",OPENROUTER_API_KEY="")
     ps=[]
     try:
-        for cmd in [[sys.executable,"-m","uvicorn","backend.main:app","--port","8000"],["node","node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","3067"]]:
+        for cmd in [[sys.executable,"-m","uvicorn","backend.main:app","--port",os.getenv("TEST_API_PORT","8000")],["node","node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","3067"]]:
             ps.append(subprocess.Popen(cmd,env=env))
         c=httpx.Client(base_url="http://127.0.0.1:3067/api/",trust_env=False,timeout=20)
         for _ in range(45):
