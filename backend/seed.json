@@ -1,0 +1,187 @@
+{
+  "rows": [
+    {
+      "id": 1,
+      "title": "Graph traversal report",
+      "owner": "Aarav Patil",
+      "text": "Breadth first search explores a graph one level at a time. I used it to find how many bus changes I need between two stops. A queue stores vertices that have been discovered but not yet processed. I marked each stop when adding it to the queue. Otherwise two routes could add the same stop before I reach it. This gave the shortest trip by number of stops, even though the fastest trip might take a different route.",
+      "status": "Pending",
+      "disclosure": "I used a chatbot to check grammar. The graph and tests are mine.",
+      "code": false,
+      "source": "Demo submission",
+      "events": [
+        [
+          "Submitted",
+          "Aarav Patil",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Binary search.py",
+      "owner": "Isha Kulkarni",
+      "text": "def find(arr, target):\n    low, high = 0, len(arr)-1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target: return mid\n        if arr[mid] < target: low = mid+1\n        else: high = mid-1\n    return -1",
+      "status": "Pending",
+      "code": true,
+      "source": "Demo submission",
+      "events": [
+        [
+          "Submitted",
+          "Isha Kulkarni",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Database design",
+      "owner": "Aarav Patil",
+      "text": "A primary key uniquely identifies each row in a table. In my attendance schema I use a combination of session ID and student ID. This prevents duplicate entries when someone presses submit twice.",
+      "status": "Appealed",
+      "code": false,
+      "source": "Demo submission",
+      "events": [
+        [
+          "Submitted",
+          "Aarav Patil",
+          ""
+        ],
+        [
+          "Revision requested",
+          "Dr. Neha Rao",
+          "Please cite the definition and explain your key choice."
+        ],
+        [
+          "Appealed",
+          "Aarav Patil",
+          "The first line is from our notes. My composite key example shows the design choice."
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Sorting lab",
+      "owner": "Kabir Shah",
+      "text": "I shuffled ten integers, then counted swaps after each pass. Sorted input needed just one pass when I enabled early exit.",
+      "status": "Accepted",
+      "code": false,
+      "source": "Demo submission",
+      "events": [
+        [
+          "Submitted",
+          "Kabir Shah",
+          ""
+        ],
+        [
+          "Accepted",
+          "Dr. Neha Rao",
+          "Explanation reviewed."
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Shortest paths",
+      "owner": "Meera Joshi",
+      "text": "I compared two paths across the campus. The shortest route in metres has three turns, while the path with fewer turns runs along the boundary wall.",
+      "status": "Pending",
+      "code": false,
+      "source": "Demo submission",
+      "events": [
+        [
+          "Submitted",
+          "Meera Joshi",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Queue simulation",
+      "owner": "Vihaan More",
+      "text": "A customer enters at the rear of the queue and the cashier serves from the front. I recorded waiting time in seconds.",
+      "status": "Accepted",
+      "code": false,
+      "source": "Demo submission",
+      "events": [
+        [
+          "Submitted",
+          "Vihaan More",
+          ""
+        ],
+        [
+          "Accepted",
+          "Dr. Neha Rao",
+          "Explanation reviewed."
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Image classifier • evaluation report",
+      "text": "Run A17 test accuracy: 94.2%.\nWe trained the classifier on labelled images. We selected the final model using validation accuracy. We then evaluated performance on unseen images. The model made most errors on low-light photographs.",
+      "code": false,
+      "status": "Pending",
+      "owner": "Aarav Patil",
+      "source": "Synthetic example",
+      "events": [
+        [
+          "Submitted",
+          "Demo class",
+          ""
+        ]
+      ],
+      "log": "run,split,metric,percent\nA17,validation,accuracy,94.2\nA17,test,accuracy,82.7",
+      "draft": "Run A17 validation accuracy: 94.2%.",
+      "disclosure": "Used a chatbot for grammar only.",
+      "assistance": "proofreading"
+    },
+    {
+      "id": 8,
+      "title": "Filter readings.py",
+      "text": "def keep(readings):\n    valid = []\n    for value in readings:\n        if value >= 0:\n            valid.append(value)\n    return valid",
+      "code": true,
+      "status": "Pending",
+      "owner": "Aarav Patil",
+      "source": "Synthetic example",
+      "events": [
+        [
+          "Submitted",
+          "Demo class",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Clean input.py",
+      "text": "def collect(samples):\n    out = []\n    for x in samples:\n        if x >= 0:\n            out.append(x)\n    return out",
+      "code": true,
+      "status": "Pending",
+      "owner": "Riya Shah",
+      "source": "Synthetic example",
+      "events": [
+        [
+          "Submitted",
+          "Demo class",
+          ""
+        ]
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "name": "Course notes · Graph traversal",
+      "text": "Breadth first search explores a graph one level at a time. A queue stores vertices that have been discovered but not yet processed. Each edge is examined at most twice in an undirected graph."
+    },
+    {
+      "name": "Lab manual · Binary search",
+      "text": "while low <= high: mid = (low + high) // 2 if arr[mid] == target: return mid"
+    },
+    {
+      "name": "Course notes · Databases",
+      "text": "A primary key uniquely identifies each row in a table. A foreign key links a record to a row in another table."
+    }
+  ]
+}

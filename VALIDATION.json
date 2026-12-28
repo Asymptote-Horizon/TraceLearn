@@ -1,0 +1,162 @@
+[
+  {
+    "group": "Text",
+    "label": "a b c d",
+    "expected": null,
+    "actual": null,
+    "passed": true,
+    "ms": 11.78
+  },
+  {
+    "group": "Text",
+    "label": "a brand new unseen vocabulary",
+    "expected": 0,
+    "actual": 0,
+    "passed": true,
+    "ms": 1.02
+  },
+  {
+    "group": "Text",
+    "label": "breadth FIRST search explores A",
+    "expected": 100,
+    "actual": 100,
+    "passed": true,
+    "ms": 0.99
+  },
+  {
+    "group": "Text",
+    "label": "breadth first search explores a comet",
+    "expected": 83,
+    "actual": 83,
+    "passed": true,
+    "ms": 0.98
+  },
+  {
+    "group": "Python",
+    "label": "Renamed variables",
+    "expected": "same structure",
+    "actual": "same structure",
+    "passed": true,
+    "ms": 1.72
+  },
+  {
+    "group": "Python",
+    "label": "Invalid syntax",
+    "expected": "unavailable",
+    "actual": "unavailable",
+    "passed": true,
+    "ms": 0.75
+  },
+  {
+    "group": "Python",
+    "label": "Tiny code",
+    "expected": "unavailable",
+    "actual": "unavailable",
+    "passed": true,
+    "ms": 0.64
+  },
+  {
+    "group": "Python",
+    "label": "Different control flow",
+    "expected": "different",
+    "actual": "different",
+    "passed": true,
+    "ms": 0.76
+  },
+  {
+    "group": "Results",
+    "label": "Same split",
+    "expected": "Agrees",
+    "actual": "Agrees",
+    "passed": true,
+    "ms": 1.51
+  },
+  {
+    "group": "Results",
+    "label": "Wrong split value",
+    "expected": "Mismatch",
+    "actual": "Mismatch",
+    "passed": true,
+    "ms": 1.09
+  },
+  {
+    "group": "Results",
+    "label": "Unknown run",
+    "expected": "Unverified",
+    "actual": "Unverified",
+    "passed": true,
+    "ms": 1.04
+  },
+  {
+    "group": "Results",
+    "label": "Ambiguous split",
+    "expected": "Unverified",
+    "actual": "Unverified",
+    "passed": true,
+    "ms": 1.01
+  },
+  {
+    "group": "Declarations",
+    "label": "Banned use",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "ms": 0.91
+  },
+  {
+    "group": "Declarations",
+    "label": "Declared use",
+    "expected": false,
+    "actual": false,
+    "passed": true,
+    "ms": 0.9
+  },
+  {
+    "group": "Declarations",
+    "label": "Proofreading",
+    "expected": false,
+    "actual": false,
+    "passed": true,
+    "ms": 0.92
+  },
+  {
+    "group": "Declarations",
+    "label": "Generation",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "ms": 0.93
+  },
+  {
+    "group": "Drafts",
+    "label": "New percent",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "ms": 0.95
+  },
+  {
+    "group": "Drafts",
+    "label": "Stable value",
+    "expected": false,
+    "actual": false,
+    "passed": true,
+    "ms": 0.94
+  },
+  {
+    "group": "Drafts",
+    "label": "Changed timing",
+    "expected": true,
+    "actual": true,
+    "passed": true,
+    "ms": 0.93
+  },
+  {
+    "group": "Drafts",
+    "label": "Untracked unit",
+    "expected": false,
+    "actual": false,
+    "passed": true,
+    "ms": 1.05
+  }
+]

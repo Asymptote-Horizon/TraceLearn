@@ -1,0 +1,13 @@
+**
+!app/
+!app/*.js
+!backend/
+!backend/*.py
+!backend/seed.json
+!public/
+!public/*
+!workspace.js
+!package*.json
+!verify-next.cjs
+!next.config.mjs
+!requirements.txt

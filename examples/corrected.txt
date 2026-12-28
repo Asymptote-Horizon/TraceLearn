@@ -1,0 +1,2 @@
+Run A17 test accuracy: 82.7%.
+We trained the classifier on labelled images. We selected the final model using validation accuracy. We then evaluated performance on unseen images. The model made most errors on low-light photographs.

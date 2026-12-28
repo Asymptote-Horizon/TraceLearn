@@ -1,0 +1,59 @@
+/* V2 workspace */
+body{--ink:#101e40;--teal:#294fd2;--line:#dce2f0;--mint:#e2eaff;background:#f4f6fc;color:#192847;font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,.brand,.stats strong{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.035em}
+h2{font-size:clamp(27px,2.5vw,40px)}
+button,.panel,.stats button,input,select,textarea{border-radius:10px}
+button:focus-visible,input:focus,select:focus,textarea:focus,summary:focus-visible{outline:3px solid #7d9dfe;outline-offset:2px}
+button:hover,.row:hover,.role:hover,.chosen,.active{border-color:#91a9f4;background:#eff3ff}
+.primary,.primary:hover{color:white;background:#294fd2;box-shadow:0 3px 8px #243f9017}
+.primary:hover{background:#173dbf}
+.login section{background:radial-gradient(ellipse at 95% 100%,#234885,transparent 70%),#0f1c3c;gap:32px;padding:6vh 6vw;justify-content:space-between}
+.login h1{font-size:clamp(36px,4.05vw,76px);line-height:1.12;letter-spacing:-.05em}
+.login em{font:inherit;color:#a7c2ff}
+.login small,.spot small,.brand svg,aside .current svg{color:#afc8ff}
+.login section p{font-size:18px;color:#d3def7;max-width:490px}
+.specimen{max-width:540px;border-block:1px solid #ffffff35;padding:20px 0}
+.specimen>div{display:grid;grid-template-columns:115px 1fr 65px;align-items:center;gap:13px;margin:10px 0;font-size:15px}
+.specimen>div:first-child{display:flex;justify-content:space-between;margin:0 0 18px;color:#c8d6ff}
+.specimen i{height:9px;border-radius:2px;background:#ffffff22}
+.specimen i:before{content:"";display:block;height:100%;width:var(--value);background:#ffbd7a;animation:grow .8s ease-out;transform-origin:left}
+.specimen div:nth-child(3) i:before{background:#8cafff}
+.specimen b{text-align:right;font-size:18px}
+.login .specimen p{font-size:15px;margin:18px 0 0}
+@keyframes grow{from{transform:scaleX(0)}}
+.entry{max-width:440px}
+.entry .school{font-size:15px;border-bottom:1px solid var(--line);padding:0 0 18px}
+.entry .tile,.tile,.avatar,.metric,.results th{background:#edf1ff;color:#2846a2}
+.entry .hint,sub,.hint,.row sub,.heading p,.entry p,.labels,header{color:#536380}
+.entry .hint,sub,.row sub,.hint{font-size:14px}
+small,.labels{font-size:12px;letter-spacing:.105em}
+aside{background:#101d3b}
+aside button,aside sub{color:#c0cdea}
+aside button:hover,aside .current{background:#263c71;color:white;border-color:transparent}
+aside .current{box-shadow:inset 3px 0 #89adff}
+.main{padding-inline:clamp(20px,4vw,90px)}
+.content{max-width:1430px;margin:auto}
+header b,.pill.Accepted,.pass{background:#e3ebff;color:#2348ae}
+.stats button{font-size:15px;color:#455674;background:white}
+.stats button.chosen,.role.active{background:#eef2ff;border-color:#4166d7}
+.stats button:nth-child(2) svg{color:#b36412}
+.stats button:nth-child(3) svg{color:#8056b3}
+.stats strong{font-size:30px}
+.spot{background:linear-gradient(110deg,#152858,#22438b);border-radius:11px}
+.spot span{color:#e3eaff}
+.spot button{color:#153578}
+.spot button:hover{background:#edf2ff}
+.findings{border-color:#4166d7}
+.mismatch{background:#fff3e1;color:#763900}
+.metric details{margin-top:12px;overflow-wrap:anywhere}
+.metric summary{color:inherit;font-weight:600}
+.metric blockquote{background:#ffffffbb;padding:12px;border-left:3px solid currentColor;margin:0}
+.row{border-radius:0;border-color:var(--line)}
+.row:hover{box-shadow:inset 3px 0 #4467d8}
+progress{accent-color:#4165da}
+progress::-webkit-progress-value{background:#4165da}
+progress::-webkit-progress-bar{background:#e8ecfa}
+.tabs .current,.tabs button.active{color:#294fd2;border-color:#294fd2}
+@media(max-width:1050px){.main{padding-inline:3vw}.login section{padding-inline:4vw}.specimen>div{grid-template-columns:100px 1fr 55px;gap:8px}}
+@media(max-width:760px){.specimen{display:none}.login section{padding:22px;gap:10px}.login h1{font-size:31px}.main{padding-inline:14px}.stats button,.row{font-size:14px}.stats strong{font-size:23px}.row sub{font-size:12px}.bar select{max-width:100%}.spot{padding:19px}.role{padding:11px}.login article{padding:20px}.entry .hint{font-size:13px}}
+@media print{body{background:white}.metric details>*{display:block}}

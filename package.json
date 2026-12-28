@@ -1,0 +1,20 @@
+{
+  "name": "tracelearn-ee03",
+  "private": true,
+  "scripts": {
+    "export": "node export.cjs",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "test": "node --test tests/*.mjs",
+    "api": "python -m uvicorn backend.main:app --reload --reload-dir backend",
+    "predev": "node verify-next.cjs",
+    "prestart": "node verify-next.cjs",
+    "prebuild": "node verify-next.cjs"
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  }
+}
