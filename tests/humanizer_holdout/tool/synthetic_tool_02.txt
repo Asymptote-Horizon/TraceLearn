@@ -1,0 +1,2 @@
+[SYNTHETIC PLACEHOLDER]
+During our invented bench trial we copied a short summary of gradient desc​ent updates into the draft note. The hidden format character was inserted intentionally as a synthetic placeholder so teammates can verify that the offline runner counts it.

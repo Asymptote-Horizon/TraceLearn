@@ -1,0 +1,2 @@
+[SYNTHETIC PLACEHOLDER]
+We measured the sorting speed of an invented list of forty small integers on our bench laptop. After saving the timings to a plain notebook, we repeated the run once with the list already reversed to observe how the step count changed.

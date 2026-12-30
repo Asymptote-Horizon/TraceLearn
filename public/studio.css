@@ -48,6 +48,7 @@ header b,.pill.Accepted,.pass{background:#e3ebff;color:#2348ae}
 .metric details{margin-top:12px;overflow-wrap:anywhere}
 .metric summary{color:inherit;font-weight:600}
 .metric blockquote{background:#ffffffbb;padding:12px;border-left:3px solid currentColor;margin:0}
+.rewrite-list{font-size:14px;color:#536380;margin:0 0 12px;padding-left:20px;line-height:1.6;overflow-wrap:anywhere}
 .row{border-radius:0;border-color:var(--line)}
 .row:hover{box-shadow:inset 3px 0 #4467d8}
 progress{accent-color:#4165da}

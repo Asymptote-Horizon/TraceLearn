@@ -1,0 +1,2 @@
+[SYNTHETIC PLACEHOLDER]
+During our practice lab we sketched a tiny graph representing five imaginary bus stops connected by one-way roads. Walking through the queue step by step helped us confirm that each stop was visited once before printing the final path length.

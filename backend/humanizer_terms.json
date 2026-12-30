@@ -1,0 +1,103 @@
+{
+  "note": "Synthetic seed lists for the text-manipulation indicator. Extend by editing this file; no code change needed.",
+  "tortured_phrases": {
+    "counterfeit consciousness": "artificial intelligence",
+    "profound learning": "deep learning",
+    "profound neural organization": "deep neural network",
+    "irregular woodland": "random forest",
+    "irregular backwoods": "random forest",
+    "colossal information": "big data",
+    "haze figuring": "cloud computing",
+    "flag to commotion": "signal to noise",
+    "bosom malignancy": "breast cancer",
+    "machine realizing": "machine learning",
+    "slope plunge": "gradient descent",
+    "inclination drop": "gradient descent"
+  },
+  "glossary": [
+    "gradient descent",
+    "neural network",
+    "machine learning",
+    "random forest",
+    "cloud computing",
+    "big data",
+    "overfitting",
+    "loss function",
+    "learning rate",
+    "decision tree"
+  ],
+  "synonyms": {
+    "gradient": [
+      "slope",
+      "incline",
+      "inclination"
+    ],
+    "descent": [
+      "plunge",
+      "drop",
+      "decline",
+      "fall"
+    ],
+    "neural": [
+      "nervous"
+    ],
+    "network": [
+      "organization",
+      "system",
+      "web"
+    ],
+    "machine": [
+      "device",
+      "apparatus"
+    ],
+    "learning": [
+      "realizing",
+      "studying",
+      "education"
+    ],
+    "random": [
+      "irregular",
+      "arbitrary"
+    ],
+    "forest": [
+      "woodland",
+      "backwoods"
+    ],
+    "cloud": [
+      "haze",
+      "mist"
+    ],
+    "computing": [
+      "figuring",
+      "calculating"
+    ],
+    "big": [
+      "colossal",
+      "huge",
+      "massive"
+    ],
+    "data": [
+      "information"
+    ],
+    "loss": [
+      "misfortune",
+      "casualty"
+    ],
+    "function": [
+      "capacity",
+      "role"
+    ],
+    "rate": [
+      "pace",
+      "speed"
+    ],
+    "decision": [
+      "choice",
+      "determination"
+    ],
+    "tree": [
+      "shrub",
+      "plant"
+    ]
+  }
+}

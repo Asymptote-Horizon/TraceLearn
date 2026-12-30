@@ -55,6 +55,16 @@ function validationPage(){
 function policyPage(){
  return `<small>COURSE SETTINGS</small><h2>Assessment policy</h2><div class="split"><form class="panel pad" id="policy"><h3>Allowed AI assistance</h3><p>New submissions keep a copy of the selected rule. Changes leave earlier reviews intact.</p><label>Rule<select name="policy">${Object.entries(policies).map(([k,v])=>'<option value="'+k+'" '+(k===db.policy?'selected':'')+'>'+v+'</option>').join('')}</select></label><button class="primary">Save policy</button></form><div class="panel pad"><h3>Moodle assignments</h3><p>Read assignment names from a configured course. Student files stay in Moodle.</p>${btn('moodle','Fetch assignments','FolderSync')}<p id="courses" aria-live="polite"></p></div></div>`
 }
+function rewritePanel(r){
+ if(!api)return `<h3>Text manipulation indicators</h3><p>Not available in offline mode</p>`
+ const rw=r.analysis?.rewrite
+ if(!rw)return `<h3>Text manipulation indicators</h3><p>Not available for this submission.</p>`
+ const level={none:'none',low:'low',medium:'medium',insufficient:'insufficient text'}[rw.level]||'insufficient text'
+ const indicators=rw.rewrite_indicators||[]
+ const findings=(rw.findings||[]).slice(0,5)
+ const limits=rw.limitations||[]
+ return `<h3>Text manipulation indicators</h3><p>Level: <strong>${esc(level)}</strong></p>${typeof rw.types_found==='number'&&typeof rw.types_checked==='number'?`<p>Check types with findings: ${esc(rw.types_found)} of ${esc(rw.types_checked)} checked</p>`:''}${indicators.length?`<ul class="rewrite-list">${indicators.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${findings.length?`<p>Findings (${findings.length}${rw.findings.length>5?' of '+rw.findings.length:''})</p><ul class="rewrite-list">${findings.map(f=>`<li>${esc(f.detail)}</li>`).join('')}</ul>`:''}${limits.map(x=>`<p>${esc(x)}</p>`).join('')}<p>Pasted text, templates, translation tools and non-native writing can cause these cues. Ask the student before drawing a conclusion.</p>`
+}
 function insight(r,a){
  if(!api)return ''
  const c=a.structure, rel=a.related
@@ -119,7 +129,7 @@ ${api?`<p>Permitted material covers ${a.permitted} tokens. Peer matches add ${a.
 ${selected>=0?btn('highlight:-1','Show all matches','','plain'):''}
 <details><summary>How was this calculated?</summary><p>Each run of five identical words or identifiers counts once per covered position. Case and punctuation are ignored. The percentage is rounded. Shorter samples are unscored. Exact matches are reproducible, but may be citations or boilerplate. Paraphrases can be missed.</p><p>Checked locally against ${sources(r).map(s=>esc(s.name)).join(', ')}.</p></details></div>
 <div class="panel pad"><h3>${icon('Fingerprint')} AI & writing signals</h3><p>${a.style===null?'Inconclusive. Requires five prose sentences.':'Sentence length variation is '+a.style+'% (standard deviation ÷ mean). Counts in tokens: '+a.lengths.join(', ')+'.'}</p><p>Authorship confidence unavailable. Style alone cannot establish AI use or rewriting.</p>
-<h3>Policy & disclosure</h3><p>${api?esc(a.rule):'Disclosed proofreading only'}</p><blockquote>${esc(r.disclosure||'No statement')}</blockquote><p>${esc(check)}</p>
+${rewritePanel(r)}<h3>Policy & disclosure</h3><p>${api?esc(a.rule):'Disclosed proofreading only'}</p><blockquote>${esc(r.disclosure||'No statement')}</blockquote><p>${esc(check)}</p>
 <h3>Consistency checks</h3><p>${esc(observations)}</p><h3>Provenance</h3><p>${draft?esc(draft):'No supporting draft. Consistency cannot be assessed.'}</p>
 ${btn('tab:Understanding','Check understanding','MessageSquare','primary wide')}${btn('tab:Review history','Review submission','ArrowRight','wide')}</div>`:''}
 ${tab==='Understanding'?`<div class="panel pad"><h3>Concept check</h3><p>Ask the student to defend a specific choice in their work.</p>

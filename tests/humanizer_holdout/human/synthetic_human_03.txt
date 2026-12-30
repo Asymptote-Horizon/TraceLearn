@@ -1,0 +1,2 @@
+[SYNTHETIC PLACEHOLDER]
+To check our simple inventory table, we created ten fictional book titles and assigned each entry a unique numeric key. When we inserted a duplicate key on purpose, the local database rejected the row and kept the earlier record intact.
