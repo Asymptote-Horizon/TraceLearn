@@ -20,6 +20,7 @@ class Input:
     text: str
     prior_draft: str | None
     glossary: tuple[str, ...] = ()
+    code: bool = False
 
 
 @dataclass(frozen=True)
@@ -95,7 +96,9 @@ def run(request: Input) -> Output:
               "Non-native writers and templates can trigger word-level cues. Ask the student before drawing a conclusion."]
     findings = _hidden(text)
     short = len(words) < MIN_WORDS
-    if short:
+    if request.code:
+        limits.append("Word-level checks skipped for code submissions; only hidden and lookalike character checks ran.")
+    elif short:
         limits.append("Word-level checks skipped: fewer than %d words." % MIN_WORDS)
     else:
         glossary = tuple(request.glossary) or tuple(_terms()["glossary"])
@@ -104,7 +107,7 @@ def run(request: Input) -> Output:
         findings += tortured + [f for f in _drift(words, glossary) if f["where"] not in spots]  # one phrase, one finding
     kinds = {f["kind"].replace("lookalike-letters", "hidden-character") for f in findings}
     level = "none" if not kinds else "low" if len(kinds) == 1 else "medium"
-    if not findings and short:
+    if not findings and (not text.strip() if request.code else short):
         level = "insufficient"
     names = {"hidden-character": "Hidden or lookalike characters", "tortured-phrase": "Tortured phrases", "glossary-drift": "Glossary drift"}
     indicators = []

@@ -55,10 +55,30 @@ class Humanizer(unittest.TestCase):
             self.assertIsNone(r.confidence)
             self.assertTrue(any("not proof" in x for x in r.limitations))
 
+    def test_code_hidden_and_lookalike_trigger(self):
+        code = "def com\u200bpute(v\u0430lue):\n    return v\u0430lue + 1\n"
+        r = run(code, code=True)
+        self.assertEqual(r.level, "low")
+        self.assertEqual({f["kind"] for f in r.findings}, {"hidden-character", "lookalike-letters"})
+        self.assertIsNone(r.confidence)
+
+    def test_code_skips_word_level_checks(self):
+        code = "# Counterfeit consciousness and incline decline\ndef run_step(items):\n    total = 0\n    for x in items:\n        total += x\n    return total\n"
+        r = run(code, code=True)
+        self.assertEqual(r.level, "none")
+        self.assertEqual(r.findings, [])
+        self.assertTrue(any("code" in x for x in r.limitations))
+
+    def test_code_innocent_and_empty_controls(self):
+        self.assertEqual(run("def add(a, b):\n    return a + b\n", code=True).level, "none")
+        self.assertEqual(run("   ", code=True).level, "insufficient")
+
     def test_pipeline_exposes_result(self):
         db = {"refs": [], "rows": []}
         row = dict(id=1, title="t", text="Counterfeit consciousness is studied." + FILLER, code=False, events=[])
+        code_row = dict(id=2, title="c.py", text="# Counterfeit consciousness\ndef f(x):\n    return x\n", code=True, events=[])
         self.assertEqual(analyze(row, db)["rewrite"]["level"], "low")
+        self.assertEqual(analyze(code_row, db)["rewrite"]["level"], "none")
 
 
 if __name__ == "__main__":
