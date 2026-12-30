@@ -37,5 +37,10 @@ def analyze(row, db):
                   check=policy.rationale,authorship="Unassessed",citations=doc.citations,
                   rewrite=asdict(humanizer.run(humanizer.Input(text,draft,code=bool(row["code"])))))
     report = evidence.run(evidence.Input(str(row["id"]),result))
-    return investigate(row, db, dict(report.findings[0],methods=report.methods,limitations=report.limitations),sources)
+    final = investigate(row, db, dict(report.findings[0],methods=report.methods,limitations=report.limitations),sources)
+    if final.get("rewrite", {}).get("level") in ("low", "medium"):
+        reasons = final.setdefault("reasons", [])
+        if "Text manipulation cues" not in reasons:
+            reasons.append("Text manipulation cues")
+    return final
 

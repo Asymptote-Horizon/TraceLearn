@@ -1,6 +1,9 @@
+import tempfile
 import unittest
+from pathlib import Path
 from backend import humanizer as h
 from backend.pipeline import analyze
+from tests import run_humanizer_holdout as holdout
 
 FILLER = " We ran the experiment on a small set of examples during the lab session last week and wrote down what happened."
 
@@ -73,12 +76,52 @@ class Humanizer(unittest.TestCase):
         self.assertEqual(run("def add(a, b):\n    return a + b\n", code=True).level, "none")
         self.assertEqual(run("   ", code=True).level, "insufficient")
 
+    def test_types_found_and_checked(self):
+        clean_prose = run("We ran the experiment during the lab session." + FILLER)
+        self.assertEqual((clean_prose.types_found, clean_prose.types_checked), (0, 3))
+        one_cue = run("Counterfeit consciousness is studied." + FILLER)
+        self.assertEqual((one_cue.types_found, one_cue.types_checked), (1, 3))
+        two_cues = run("Counterfeit consciousness and desc\u200bent." + FILLER)
+        self.assertEqual((two_cues.types_found, two_cues.types_checked), (2, 3))
+        clean_code = run("def add(a, b):\n    return a + b\n", code=True)
+        self.assertEqual((clean_code.types_found, clean_code.types_checked), (0, 1))
+        flagged_code = run("def com\u200bpute(v\u0430lue):\n    return v\u0430lue + 1\n", code=True)
+        self.assertEqual((flagged_code.types_found, flagged_code.types_checked), (1, 1))
+        short_clean = run("Too short")
+        self.assertEqual((short_clean.types_found, short_clean.types_checked), (0, 1))
+        short_hidden = run("hi\u200b")
+        self.assertEqual((short_hidden.types_found, short_hidden.types_checked), (1, 1))
+
     def test_pipeline_exposes_result(self):
         db = {"refs": [], "rows": []}
         row = dict(id=1, title="t", text="Counterfeit consciousness is studied." + FILLER, code=False, events=[])
+        clean_row = dict(id=3, title="clean", text="We checked simple sorting steps." + FILLER, code=False, events=[])
         code_row = dict(id=2, title="c.py", text="# Counterfeit consciousness\ndef f(x):\n    return x\n", code=True, events=[])
-        self.assertEqual(analyze(row, db)["rewrite"]["level"], "low")
-        self.assertEqual(analyze(code_row, db)["rewrite"]["level"], "none")
+        flagged_res = analyze(row, db)
+        clean_res = analyze(clean_row, db)
+        code_res = analyze(code_row, db)
+        self.assertEqual(flagged_res["rewrite"]["level"], "low")
+        self.assertEqual(flagged_res["reasons"].count("Text manipulation cues"), 1)
+        self.assertNotIn("Text manipulation cues", clean_res["reasons"])
+        self.assertEqual(code_res["rewrite"]["level"], "none")
+        self.assertNotIn("Text manipulation cues", code_res["reasons"])
+
+    def test_holdout_runner_counts_without_percentages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / "human").mkdir()
+            (base / "tool").mkdir()
+            (base / "human" / "a.txt").write_text("Plain synthetic notes." + FILLER, encoding="utf-8")
+            (base / "tool" / "b.txt").write_text("Counterfeit consciousness notes." + FILLER, encoding="utf-8")
+            summary = holdout.evaluate(base)
+            self.assertEqual(summary["texts_tested"], 2)
+            self.assertEqual(summary["human"]["flagged"], 0)
+            self.assertEqual(summary["tool"]["flagged"], 1)
+            self.assertEqual(summary["tool"]["missed"], 0)
+            report = holdout.format_report(summary)
+            self.assertNotIn("%", report)
+            empty_report = holdout.format_report(holdout.evaluate(base / "missing"))
+            self.assertIn("unavailable", empty_report)
 
 
 if __name__ == "__main__":

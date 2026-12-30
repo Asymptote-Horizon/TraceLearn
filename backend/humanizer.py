@@ -30,6 +30,8 @@ class Output:
     limitations: list[str]
     level: str = "none"
     findings: list[dict] = field(default_factory=list)
+    types_found: int = 0
+    types_checked: int = 1
 
 
 @lru_cache(maxsize=1)
@@ -97,15 +99,19 @@ def run(request: Input) -> Output:
     findings = _hidden(text)
     short = len(words) < MIN_WORDS
     if request.code:
+        types_checked = 1
         limits.append("Word-level checks skipped for code submissions; only hidden and lookalike character checks ran.")
     elif short:
+        types_checked = 1
         limits.append("Word-level checks skipped: fewer than %d words." % MIN_WORDS)
     else:
+        types_checked = 3
         glossary = tuple(request.glossary) or tuple(_terms()["glossary"])
         tortured = _tortured(words)
         spots = {f["where"] for f in tortured}
         findings += tortured + [f for f in _drift(words, glossary) if f["where"] not in spots]  # one phrase, one finding
     kinds = {f["kind"].replace("lookalike-letters", "hidden-character") for f in findings}
+    types_found = len(kinds)
     level = "none" if not kinds else "low" if len(kinds) == 1 else "medium"
     if not findings and (not text.strip() if request.code else short):
         level = "insufficient"
@@ -115,4 +121,4 @@ def run(request: Input) -> Output:
         hits = [f for f in findings if f["kind"] == k or (k == "hidden-character" and f["kind"] == "lookalike-letters")]
         if hits:
             indicators.append("%s: %d found. Example: %s." % (names[k], len(hits), hits[0]["detail"]))
-    return Output(indicators, None, limits, level, findings)
+    return Output(indicators, None, limits, level, findings, types_found, types_checked)

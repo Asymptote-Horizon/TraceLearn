@@ -63,7 +63,7 @@ function rewritePanel(r){
  const indicators=rw.rewrite_indicators||[]
  const findings=(rw.findings||[]).slice(0,5)
  const limits=rw.limitations||[]
- return `<h3>Text manipulation indicators</h3><p>Level: <strong>${esc(level)}</strong></p>${indicators.length?`<ul class="rewrite-list">${indicators.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${findings.length?`<p>Findings (${findings.length}${rw.findings.length>5?' of '+rw.findings.length:''})</p><ul class="rewrite-list">${findings.map(f=>`<li>${esc(f.detail)}</li>`).join('')}</ul>`:''}${limits.map(x=>`<p>${esc(x)}</p>`).join('')}<p>Pasted text, templates, translation tools and non-native writing can cause these cues. Ask the student before drawing a conclusion.</p>`
+ return `<h3>Text manipulation indicators</h3><p>Level: <strong>${esc(level)}</strong></p>${typeof rw.types_found==='number'&&typeof rw.types_checked==='number'?`<p>Check types with findings: ${esc(rw.types_found)} of ${esc(rw.types_checked)} checked</p>`:''}${indicators.length?`<ul class="rewrite-list">${indicators.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${findings.length?`<p>Findings (${findings.length}${rw.findings.length>5?' of '+rw.findings.length:''})</p><ul class="rewrite-list">${findings.map(f=>`<li>${esc(f.detail)}</li>`).join('')}</ul>`:''}${limits.map(x=>`<p>${esc(x)}</p>`).join('')}<p>Pasted text, templates, translation tools and non-native writing can cause these cues. Ask the student before drawing a conclusion.</p>`
 }
 function insight(r,a){
  if(!api)return ''
